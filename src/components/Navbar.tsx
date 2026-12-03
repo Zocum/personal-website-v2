@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const links = ["About", "Projects", "Contact"];
+const links = ["About", "Experience", "Projects", "Contact"];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -13,6 +13,7 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Main"
       className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
         scrolled ? "bg-gray-950/90 backdrop-blur-sm shadow-lg" : "bg-transparent"
       }`}
@@ -24,7 +25,7 @@ export default function Navbar() {
         >
           HJC
         </a>
-        <ul className="flex gap-8">
+        <ul className="flex gap-5 sm:gap-8">
           {links.map((link) => (
             <li key={link}>
               <a
