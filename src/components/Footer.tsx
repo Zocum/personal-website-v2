@@ -18,14 +18,14 @@ export default function Footer() {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={label}
+              aria-label={`${label} (opens in a new tab)`}
               className="text-gray-400 transition-colors hover:text-[var(--color-primary)]"
             >
-              <Icon size={20} />
+              <Icon size={20} aria-hidden />
             </a>
           ))}
         </div>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-400">
           &copy; {new Date().getFullYear()} Hector Jimenez Cruz
         </p>
       </div>

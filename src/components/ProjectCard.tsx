@@ -1,7 +1,7 @@
 import { useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import VanillaTilt from "vanilla-tilt";
-import { ExternalLink, FileText, Github, Video } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, Github, Video } from "lucide-react";
 import type { LinkKind, Project } from "../data/projects";
 
 interface Props {
@@ -10,6 +10,7 @@ interface Props {
 }
 
 const icons: Record<LinkKind, typeof Video> = {
+  case: ArrowRight,
   live: ExternalLink,
   source: Github,
   video: Video,
@@ -21,7 +22,8 @@ export default function ProjectCard({ project, index }: Props) {
 
   useEffect(() => {
     const node = tiltRef.current;
-    if (!node) return;
+    // the tilt follows the pointer: leave it out when the visitor asks for less motion
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     VanillaTilt.init(node, {
       max: 6,
       speed: 400,
@@ -45,8 +47,8 @@ export default function ProjectCard({ project, index }: Props) {
         <div className="aspect-video overflow-hidden bg-gray-800">
           <img
             src={project.image}
-            alt={project.title}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            alt={project.imageAlt}
+            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
           />
         </div>
 
@@ -78,19 +80,20 @@ export default function ProjectCard({ project, index }: Props) {
           <div className="mt-5 flex flex-wrap gap-3">
             {project.links.map(({ kind, label, url }) => {
               const Icon = icons[kind];
+              const external = kind !== "case";
               return (
                 <a
                   key={url}
                   href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className={
-                    kind === "live"
-                      ? "inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[var(--color-primary-light)]"
+                    kind === "case" || kind === "live"
+                      ? "inline-flex items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-2 text-xs font-medium text-gray-950 transition-colors hover:bg-[var(--color-primary-light)]"
                       : "inline-flex items-center gap-1.5 rounded-full border border-gray-700 px-4 py-2 text-xs font-medium text-gray-300 transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
                   }
                 >
-                  <Icon size={14} /> {label}
+                  <Icon size={14} aria-hidden /> {label}
+                  {external && <span className="sr-only"> (opens in a new tab)</span>}
                 </a>
               );
             })}

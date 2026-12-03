@@ -7,11 +7,15 @@ import { ChevronDown } from "lucide-react";
 export default function Hero() {
   const [ready, setReady] = useState(false);
 
+  // the drifting particles are decoration: skip them when the visitor asks for less motion
+  const [calm] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
   useEffect(() => {
+    if (calm) return;
     initParticlesEngine(async (engine) => {
       await loadSlim(engine);
     }).then(() => setReady(true));
-  }, []);
+  }, [calm]);
 
   return (
     <section
@@ -21,6 +25,7 @@ export default function Hero() {
       {ready && (
         <Particles
           id="tsparticles"
+          aria-hidden
           className="absolute inset-0"
           options={{
             fullScreen: { enable: false },
@@ -76,14 +81,14 @@ export default function Hero() {
           </span>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-xl text-gray-400 sm:text-2xl">
-          I build things that work &mdash; from power electronics and firmware
-          to production web apps.
+          I build accessible web apps for global brands, full-stack apps
+          with AI in them, and the hardware they talk to.
         </p>
         <a
           href="#about"
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)] px-8 py-3 text-sm font-medium text-[var(--color-primary)] transition-all hover:bg-[var(--color-primary)] hover:text-white"
+          className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--color-primary)] px-8 py-3 text-sm font-medium text-[var(--color-primary)] transition-all hover:bg-[var(--color-primary)] hover:text-gray-950"
         >
-          What I do <ChevronDown size={16} />
+          What I do <ChevronDown size={16} aria-hidden />
         </a>
       </motion.div>
     </section>

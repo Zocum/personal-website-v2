@@ -32,9 +32,9 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, delay: 0.2 }}
           href="mailto:hjclp18@gmail.com"
-          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-8 py-3 font-medium text-white transition-colors hover:bg-[var(--color-primary-light)]"
+          className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--color-primary)] px-8 py-3 font-medium text-gray-950 transition-colors hover:bg-[var(--color-primary-light)]"
         >
-          <Mail size={18} /> Email
+          <Mail size={18} aria-hidden /> Email
         </motion.a>
       </div>
     </section>

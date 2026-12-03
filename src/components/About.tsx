@@ -40,7 +40,7 @@ export default function About() {
             <p>
               I'm an engineer from the volcanic island of La Palma, Canary
               Islands, based in Germany. I am a professional software developer
-              with a focus on frontend technologies. However, I don't see 
+              with a focus on frontend technologies. However, I don't see
               myself as only one kind of
               developer &mdash; I think of myself as the person you hand a
               problem to. Sometimes that problem is a design system and a WCAG
@@ -50,10 +50,11 @@ export default function About() {
             </p>
             <p>
               Professionally, I have been shipping production software as a
-              frontend developer for almost 4 years &mdash; TypeScript, React/Next.js and modern
-              CSS, building accessible interfaces in Agile teams with design
-              systems, code reviews and sprint planning. That's the part with a
-              paper trail, and I'm good at it.
+              frontend developer for more than 4 years &mdash; TypeScript,
+              React/Next.js and modern CSS, building accessible interfaces for
+              global brands in Agile teams with design systems, code reviews and
+              sprint planning. That's the part with a paper trail, and I'm good
+              at it.
             </p>
             <p>
               The rest I taught myself because I wanted to know how it worked. I
@@ -65,7 +66,10 @@ export default function About() {
             </p>
             <p>
               I use AI-assisted tooling heavily and pragmatically &mdash; it
-              makes me faster, it doesn't make the engineering judgment. I speak
+              makes me faster, it doesn't make the engineering judgment. I also
+              build AI into products: the Claude API features in La Palma
+              Energy are designed so the model words the answer while plain
+              code decides the facts. I speak
               Spanish, German and English fluently.
             </p>
           </motion.div>
